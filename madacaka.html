@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Christmas Offer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f5fc;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.offer-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+}
+
+.offer-header {
+    padding: 18px 10px;
+    background: linear-gradient(120deg, #f50000, #b90000);
+    color: #ffffff;
+    text-align: center;
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 700;
+}
+
+.offer-header span {
+    color: #ffdf00;
+}
+
+.offer-body {
+    padding: 18px;
+    text-align: center;
+}
+
+.preview-notice {
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.offer-amount {
+    background: linear-gradient(120deg, #009b32, #00651f);
+    color: white;
+    padding: 18px 8px;
+    border-radius: 14px;
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: 800;
+}
+
+.offer-description {
+    background: #ffda00;
+    color: #111;
+    padding: 13px 8px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.age-limit {
+    display: inline-block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    background: #e5f7ec;
+    border-radius: 50px;
+    color: #087731;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Human confirmation */
+
+.verification-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 23px 12px;
+    background: #f9f9f9;
+    border: 1px solid #d3d3d3;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.verification-box input {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    accent-color: #008c32;
+    cursor: pointer;
+}
+
+.verification-box span {
+    font-size: 19px;
+    color: #222;
+    font-weight: 500;
+}
+
+.verification-note {
+    font-size: 12px;
+    color: #666;
+    margin: 9px 0;
+}
+
+/* Get Offer button */
+
+.offer-button {
+    width: 100%;
+    padding: 18px 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #00bc32, #00751c);
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.offer-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.offer-button:not(:disabled) {
+    animation: pulse 1.6s infinite;
+}
+
+.offer-button:not(:disabled):hover {
+    background: #008925;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+.destination {
+    font-size: 12px;
+    color: #666;
+    margin-top: 12px;
+}
+
+.disclaimer {
+    margin-top: 15px;
+    padding: 13px 10px;
+    background: #fff1f1;
+    border: 1px solid #f4d5d5;
+    border-radius: 11px;
+    color: #983434;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .offer-body {
+        padding: 15px;
+    }
+
+    .offer-description {
+        font-size: 16px;
+    }
+
+    .verification-box span {
+        font-size: 17px;
+    }
+
+    .offer-button {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offer-button {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="offer-card">
+
+    <div class="offer-header">
+        🎁 Christmas <span>Giveaway</span> 🎄
+    </div>
+
+    <div class="offer-body">
+
+        <div class="preview-notice">
+            Design preview — not an active cash giveaway.
+        </div>
+
+        <div class="offer-amount">
+            ₦500,000 EACH
+        </div>
+
+        <div class="offer-description">
+            To 10 Lucky Business Owners
+        </div>
+
+        <div class="age-limit">
+            ✓ Age 18+
+        </div>
+
+        <form action="https://mitaschool.com/" method="get">
+
+            <label class="verification-box">
+                <input type="checkbox" id="humanCheck" required>
+                <span>Verify you are human</span>
+            </label>
+
+            <p class="verification-note">
+                Confirmation only — not a CAPTCHA.
+            </p>
+
+            <button type="submit" 
+                    class="offer-button" 
+                    id="offerButton">
+                Get Offer →
+            </button>
+
+        </form>
+
+        <div class="destination">
+            Continue to mitaschool.com
+        </div>
+
+        <div class="disclaimer">
+            This promotion is in no way sponsored, endorsed,
+            administered by, or associated with Meta / Facebook.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const humanCheck = document.getElementById("humanCheck");
+const offerButton = document.getElementById("offerButton");
+
+function updateButton() {
+    offerButton.disabled = !humanCheck.checked;
+}
+
+humanCheck.addEventListener("change", updateButton);
+window.addEventListener("pageshow", updateButton);
+
+updateButton();
+</script>
+
+</body>
+</html>
