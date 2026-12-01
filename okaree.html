@@ -1,5 +1,154 @@
-<html>
-<head> <title> Yes</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human Verification</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: #f3f6fa;
+      color: #182c50;
+      font-family: Roboto, Arial, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 440px);
+      padding: 28px clamp(18px, 4vw, 30px) 24px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgb(24 44 80 / 8%);
+      text-align: center;
+    }
+
+    .shield {
+      font-size: 34px;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 16px 0 0;
+      font-size: clamp(22px, 4vw, 26px);
+    }
+
+    .intro {
+      margin: 14px 0 24px;
+      color: #61718a;
+      line-height: 1.55;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 64px;
+      padding: 14px 18px;
+      border: 1px solid #d9e0e9;
+      border-radius: 9px;
+      background: #fafbfd;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: #244f87;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #244f87;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    button:enabled:hover { background: #183d70; }
+    button:disabled { background: #aab8cc; cursor: default; }
+
+    :focus-visible {
+      outline: 3px solid #336ec0;
+      outline-offset: 4px;
+    }
+
+    .destination {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: #64748a;
+    }
+
+    /* Tighter spacing for landscape phones and short browser windows. */
+    @media (max-height: 480px) {
+      body { padding: 8px 14px; }
+      .card { padding-block: 14px; }
+      .shield { font-size: 24px; }
+      h1 { margin-top: 6px; }
+      .intro { margin: 6px 0 12px; }
+      .check-row { min-height: 46px; padding-block: 8px; }
+      button { min-height: 44px; margin-top: 10px; }
+      .destination { margin-top: 8px; }
+    }
+  </style>
 </head>
-<body> Yes</body>
+
+<body>
+  <main class="card">
+    <div class="shield" aria-hidden="true">🛡️</div>
+    <h1>Human Verification</h1>
+
+    <p class="intro">
+      Please confirm that you are a real person before continuing.
+    </p>
+
+    <!-- Change the destination here. -->
+    <form id="confirmation" action="#" method="get">
+      <label class="check-row">
+        <input id="human" type="checkbox" required>
+        <span>I'm not a robot</span>
+      </label>
+
+      <button id="continue" type="submit">
+        Continue <span aria-hidden="true">→</span>
+      </button>
+    </form>
+
+    <p class="destination" id="destination"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById('confirmation');
+    const checkbox = document.getElementById('human');
+    const button = document.getElementById('continue');
+
+    document.getElementById('destination').textContent =
+      'Continue to ' + new URL(form.action).hostname;
+
+    function updateButton() {
+      button.disabled = !checkbox.checked;
+    }
+
+    checkbox.addEventListener('change', updateButton);
+    window.addEventListener('pageshow', updateButton);
+    updateButton();
+  </script>
+</body>
 </html>
